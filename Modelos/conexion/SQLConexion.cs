@@ -1,0 +1,36 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Modelos
+{
+
+    public class SQLConexion
+    {
+        private static string servidor = ".\\SQLEXPRESS";
+        private static string dataBase = "MasterofTickets";
+
+        public static SqlConnection Conectar()
+        {
+            try
+            {
+                string cadena = $"Data source={servidor};Initial Catalog={dataBase};Integrated Security=true;";
+                // creando el objeto constructor de la conexion
+                SqlConnection conexion = new SqlConnection(cadena);
+                conexion.Open();
+                return conexion;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al conectar a la base de datos: {ex.Message}", "Error de conexión", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return null;
+            }
+        }
+    }
+}
+
